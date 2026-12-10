@@ -17,7 +17,9 @@ result.json 记 case_id/output_contract/status/uncertainties/edits）。`rules/e
 边界：不负责论文精读结论、科研绘图美化、学术写作润色。
 
 ## 好效果（如实）
-本地用合成论文样例 + 5 页起始示稿验证：extract_doc 抽取数值/图/表成功；build 生成 5 页
-.pptx（可编辑）；模拟一轮编辑（改数值+插 Fig.2）后 check_evidence --strict 通过、母版结构
-比对仅含目标页内容差异；WORKLOG 记录 2 轮版本，可回退。限制：未在官方 3 个固定案例实测；
-扫描 PDF 依赖 pymupdf 文本层，失败如实标记。
+本地合成样例端到端验证（synthetic，非官方案例结果）：
+- extract_doc 实际抽取成功（文本/图表编号/数值）；build 生成可编辑 pptx；check --strict 全绿；
+- 金标准与对照机制：给出 gold_pages.json 的页级结构示例与 ab_record.md 的逐页处置记录格式
+  （对照条目标明为示例），作为"可核验、可复用"的落点说明；
+- 与"基础做法"（段落直贴/引用未校验/数值未保留）的差异在 ab_record 中逐页留痕说明。
+限制：未在官方 3 个固定案例上运行；扫描 PDF 依赖 pymupdf 文本层，抽取失败如实标记。

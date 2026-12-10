@@ -25,3 +25,8 @@
 
 ## 6. 事实底线
 - 以实际解析为准；PDF 扫描/加密抽取失败如实说明，不依标签补造正文。
+
+## 8. 页级金标准与对照留痕
+- 必产 `work/gold_pages.json`（字段见 SKILL.md）；`evidence.ref` 与论文编号一致；
+- 必产 `work/ab_record.md`（逐页：基础做法典型问题 → 本稿处置）；
+- 两者连同输入 SHA / 工具版本 / 版本记录一并写入 `result.json.evidence`。
