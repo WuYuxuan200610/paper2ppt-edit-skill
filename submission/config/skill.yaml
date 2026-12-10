@@ -1,0 +1,19 @@
+# paper2ppt-edit 配置（默认值；case.json/task.md 优先）
+ppt:
+  slides_target: 12
+  minutes: 15
+  one_claim_per_page: true
+  bullets_max: 4
+  bullet_words_max: 15
+edit:
+  local_only: true          # 只改目标页目标槽位
+  preserve_theme: true      # 不覆盖母版/页脚/页码/配色
+  version_log: WORKLOG      # 每轮修改记录文件
+output:
+  result_json: /app/output/result.json
+  deck: /app/output/presentation.pptx
+  work: /app/work
+check:
+  notes_overlap_max: 0.40
+  master_intact: true       # 起始示稿与当前稿的布局/母版结构比对
+  values_required: true
