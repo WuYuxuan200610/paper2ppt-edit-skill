@@ -22,3 +22,11 @@ result.json 记 case_id/output_contract/status/uncertainties/edits）。`rules/e
 （12.4 um/min、18%、n=328、30 min、95% CI [8,27]）均在抽取文本中可定位；页序按
 问题→方法→证据→结论；五类页齐备且页数不超上限。以上为合成样例自证，非官方案例结果。
 限制：未在官方 3 个固定案例实测；扫描 PDF 依赖 pymupdf 文本层，失败如实标记。
+
+### 交付契约与预算适配（v4）
+- 新增 `scripts/finalize_result.py`：运行时读取案例 `output_contract`，**逐字生成**契约字段的
+  `result.json`（不再自造字段名），缺字段显式记入 `exceptions`；
+- 新增 `scripts/export_pdf.py`：LibreOffice/unoconv/pdftoppm 优先，真实产出 PDF+PNG 预览，
+  无转换器时写明确异常记录而非静默缺失；
+- SKILL 顶部新增"交付纪律"：64 请求 / 900 秒 / 单响应 16384 tokens 预算内，15 次请求内先落
+  可用 pptx 与合规 result.json，禁止从头重来（对应运行契约的 save-partial-early 要求）。
