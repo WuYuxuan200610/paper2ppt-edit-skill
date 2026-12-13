@@ -30,3 +30,9 @@ result.json 记 case_id/output_contract/status/uncertainties/edits）。`rules/e
   无转换器时写明确异常记录而非静默缺失；
 - SKILL 顶部新增"交付纪律"：64 请求 / 900 秒 / 单响应 16384 tokens 预算内，15 次请求内先落
   可用 pptx 与合规 result.json，禁止从头重来（对应运行契约的 save-partial-early 要求）。
+
+### v6 内容底线 + 编辑适配（本版唯一改动轴）
+按归因结论（只有改变隐藏运行真实产物才移动分数；本套行为约束在 ppt-c7b80f0d 上已将 71 提到 73）：
+- 每页 claim/要点/证据/备注的内容底线（实质论断、真实数字、真实图表引用、防问备注、论证页序）；
+- **编辑/适配模式**：保留起始示稿原有页面与内容，只改工作单指定的目标页，未指定页一个字节不动，
+  修改写入 change_log，无法完成项记入 exceptions。
